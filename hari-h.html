@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Experience Hari H — Gissa & Rizki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="hari-h-page section-emerald-royal">
+
+  <!-- MUSIK LATAR WEDDING EXPERIENCE (AUTO-ON SAAT MASUK) -->
+  <audio id="hh-music" autoplay loop preload="auto">
+    <source src="assets/musik-hari-h.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="hari-h-main">
+    <div class="container-grid">
+
+      <!-- HEADER -->
+      <div class="tengah section-head">
+        <p class="eyebrow-gold">Hari H • Minggu, 17 Januari 2027</p>
+        <h1 class="heading-gold">Wedding Experience</h1>
+        <p class="lead-gold">
+          Selesaikan <strong>Slide Absensi</strong> pada hari H untuk membuka akses terkunci: <strong>Live Wedding Moment</strong> (Foto + Voice Note maks. 10 detik, atau Video maks. 10 detik langsung dari perangkat ke Google Drive) dan <strong>Kuis Doorprize</strong>.
+        </p>
+        <div class="status-pills">
+          <span id="pill-waktu" class="pill-gold">Waktu: Memeriksa...</span>
+          <span id="pill-lokasi" class="pill-gold">Lokasi: Sakha Ballroom Sentul</span>
+          <span id="pill-absen" class="pill-gold">Status: Terkunci</span>
+        </div>
+      </div>
+
+      <!-- LANGKAH 1: ABSENSI SLIDE -->
+      <section class="royal-form-card hh-card">
+        <div class="tengah">
+          <span class="badge-peach">Langkah 1 • Absensi Kehadiran</span>
+          <h2 class="hh-card-title">Check-In Tamu Hari H</h2>
+          <p class="card-sub">Sakha Ballroom LRT City Royal Sentul</p>
+        </div>
+
+        <div class="form-group">
+          <label for="absen-nama">Nama Tamu</label>
+          <input type="text" id="absen-nama" placeholder="Nama lengkap tamu" required />
+        </div>
+
+        <div class="geo-box">
+          <div class="geo-top">
+            <div>
+              <strong id="geo-status-title" class="geo-title">Verifikasi Lokasi Venue</strong>
+              <p id="geo-status-sub" class="geo-sub">Cek jarak ke Sakha Ballroom atau aktifkan mode uji coba bila di luar lokasi.</p>
+            </div>
+            <button type="button" id="btn-cek-lokasi" class="btn-mini-emerald" onclick="cekLokasiVenue()">
+              Cek Lokasi
+            </button>
+          </div>
+          <label class="bypass-check">
+            <input type="checkbox" id="bypass-geo" onchange="perbaruiAksesHariH()" />
+            <span>Mode uji coba / di luar area venue (izinkan absen & buka fitur terkunci)</span>
+          </label>
+        </div>
+
+        <div class="swipe-track" id="swipe-track">
+          <div class="swipe-fill" id="swipe-fill"></div>
+          <span class="swipe-label" id="swipe-label">Geser ke kanan untuk Absen & Buka Experience</span>
+          <button type="button" class="swipe-thumb" id="swipe-thumb" aria-label="Geser untuk absen">›</button>
+        </div>
+
+        <p id="absen-status" class="status-text"></p>
+      </section>
+
+      <!-- LANGKAH 2 (TERKUNCI): LIVE WEDDING MOMENT -->
+      <section id="locked-media-section" class="hh-section-gap is-locked">
+        <div id="media-lock-banner" class="lock-banner-box">
+          <p class="lock-banner-icon">🔒</p>
+          <h3 class="lock-banner-title">Live Wedding Moment Terkunci</h3>
+          <p class="lock-banner-desc">
+            Selesaikan <strong>Slide Absensi</strong> di atas pada hari H (atau centang mode uji coba) untuk mengirim <strong>Foto + Voice Note (maks. 10 detik)</strong> atau <strong>Video (maks. 10 detik)</strong> langsung dari perangkat ke Google Drive.
+          </p>
+        </div>
+
+        <div id="media-form-card" class="royal-form-card hh-card">
+          <div class="tengah">
+            <span class="badge-pink">Live Wedding Moment • Terbuka Setelah Absen</span>
+            <h2 class="hh-card-title">Kirim Foto + Voice Note atau Video</h2>
+            <p class="card-sub">
+              Langsung menggunakan kamera & mic perangkat • Voice note & video maksimal <strong>10 detik</strong> • Tersimpan ke Google Drive.
+            </p>
+          </div>
+
+          <form id="form-voice-video" onsubmit="kirimMediaDrive(event)">
+            <div class="form-group">
+              <label for="media-pengirim">Nama Pengirim</label>
+              <input type="text" id="media-pengirim" placeholder="Nama lengkap / panggilanmu" required />
+            </div>
+
+            <div class="form-group">
+              <label>Pilih Jenis Live Wedding Moment</label>
+              <div class="media-mode-tabs">
+                <button type="button" id="tab-foto-voice" class="mode-tab-btn active" onclick="pilihModeMedia('foto_voice')">
+                  📷+🎤 Foto + Voice (10 dtk)
+                </button>
+                <button type="button" id="tab-video" class="mode-tab-btn" onclick="pilihModeMedia('video')">
+                  🎥 Video (Maks. 10 dtk)
+                </button>
+              </div>
+            </div>
+
+            <!-- PANEL PERANGKAT LANGSUNG (KAMERA & MIC) -->
+            <div id="recorder-panel" class="recorder-box">
+              <div class="recorder-top">
+                <span id="recorder-label" class="recorder-title">Kamera Foto & Rekam Voice Note</span>
+                <span id="recorder-timer" class="recorder-timer">00 / 10 dtk</span>
+              </div>
+
+              <video id="live-video-preview" class="live-video-box hidden" playsinline muted autoplay></video>
+              <canvas id="photo-capture-canvas" class="hidden"></canvas>
+
+              <div class="recorder-actions">
+                <button type="button" id="btn-buka-kamera" class="btn-mini-emerald" onclick="bukaKameraLangsung()">
+                  Buka Kamera
+                </button>
+                <button type="button" id="btn-jepret-foto" class="btn-mini-gold hidden" onclick="jepretFotoKamera()">
+                  Ambil Foto
+                </button>
+                <button type="button" id="btn-mulai-rekam" class="btn-mini-emerald" onclick="mulaiRekamMedia()">
+                  Mulai Rekam Voice
+                </button>
+                <button type="button" id="btn-stop-rekam" class="btn-mini-gold hidden" onclick="hentikanRekamMedia()">
+                  Stop Rekam
+                </button>
+                <button type="button" id="btn-tutup-kamera" class="btn-mini-emerald hidden" onclick="tutupKameraLangsung()">
+                  Tutup Kamera
+                </button>
+              </div>
+
+              <p id="rekam-hint" class="geo-sub">
+                Ambil foto lewat kamera lalu rekam voice note langsung di perangkat (otomatis berhenti di <strong>10 detik</strong>).
+              </p>
+            </div>
+
+            <!-- PREVIEW FOTO, VOICE NOTE & VIDEO -->
+            <div id="media-preview-wrap" class="media-preview-box hidden">
+              <img id="preview-foto" src="" alt="Preview foto momen" class="preview-media-el hidden" />
+              <audio id="preview-audio" controls class="preview-audio-el hidden"></audio>
+              <video id="preview-video" controls playsinline class="preview-media-el hidden"></video>
+              <p id="media-durasi-info" class="geo-sub tengah"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="media-ucapan">Pesan / Ucapan Tambahan (Opsional)</label>
+              <input type="text" id="media-ucapan" placeholder="Contoh: Selamat menempuh hidup baru, Gissa & Rizki!" />
+            </div>
+
+            <button type="submit" id="btn-kirim-media" class="btn-london-gold">
+              Kirim ke Google Drive
+            </button>
+            <p id="media-status" class="status-text"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- KUIS DOORPRIZE (TERBUKA SETELAH ABSENSI) -->
+      <section id="doorprize-panel" class="doorprize-panel hh-section-gap">
+        <div id="doorprize-locked" class="tengah">
+          <p class="lock-symbol">🎁</p>
+          <h3 class="lock-banner-title">Kuis Doorprize Terkunci</h3>
+          <p class="lead-gold hh-small-lead">
+            Selesaikan absensi slide di atas untuk mengikuti kuis doorprize hari H.
+          </p>
+        </div>
+
+        <div id="doorprize-unlocked" class="hidden">
+          <div class="quiz-bar">
+            <span id="quiz-progress">Soal 1 / 2</span>
+            <span id="quiz-score">Skor: 0</span>
+          </div>
+          <p id="quiz-question" class="quiz-q"></p>
+          <div id="quiz-options" class="quiz-opts"></div>
+          <button type="button" id="btn-next-quiz" class="btn-london-gold" onclick="lanjutKuis()">
+            Jawab & Lanjut
+          </button>
+          <p id="quiz-result" class="status-text gold-text"></p>
+        </div>
+      </section>
+
+      <div class="tengah hh-back-wrap">
+        <a href="index.html" class="btn-ghost-gold inline-btn">← Kembali ke Undangan Utama</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- TOMBOL MUSIK MELAYANG -->
+  <button type="button" id="hh-music-toggle" class="hh-music-fab" onclick="toggleMusikHariH()" aria-label="Putar atau jeda musik">
+    ♪ Off
+  </button>
+
+  <script src="js/hari-h.js"></script>
+</body>
+</html>
